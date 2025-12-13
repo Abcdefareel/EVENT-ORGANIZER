@@ -2,24 +2,53 @@
 
 set -e
 
-echo "=== SETUP JAVA FRAMEWORK STRUCTURE (LINUX/WSL) ==="
+echo "=== MOVE TOMCAT (LINUX / WSL) ==="
 
-# Path
-FRAMEWORK_DIR="$HOME/JAVA-FRAMEWORK"
-TOMCAT_ROOT="/mnt/d"
+# Framework directory = folder saat ini
+FRAMEWORK_DIR="$(pwd)"
 
-# Validasi
-if [ ! -d "$FRAMEWORK_DIR" ]; then
-  echo "❌ Folder JAVA-FRAMEWORK tidak ditemukan"
-  exit 1
+# Target dari argumen user
+TARGET_DIR="$1"
+
+# Validasi argumen
+if [ -z "$TARGET_DIR" ]; then
+    echo "❌ Target directory belum ditentukan"
+    echo "📌 Contoh:"
+    echo "   ./mover.sh /opt"
+    echo "   ./mover.sh /home/user"
+    exit 1
 fi
 
-cd "$FRAMEWORK_DIR"
+# Resolve path
+TARGET_DIR="$(realpath "$TARGET_DIR")"
 
-# Pindahkan Tomcat
-[ -d "tomcat-11" ] && mv tomcat-11 "$TOMCAT_ROOT/"
-[ -d "tomcat-9" ]  && mv tomcat-9  "$TOMCAT_ROOT/"
+echo "Framework dir : $FRAMEWORK_DIR"
+echo "Target tomcat : $TARGET_DIR"
+echo
 
-echo "✅ Tomcat dipindahkan ke D:\\"
-echo "📂 Struktur akhir:"
-ls -d "$TOMCAT_ROOT"/tomcat-* 2>/dev/null || true
+# Validasi target
+if [ ! -d "$TARGET_DIR" ]; then
+    echo "❌ Target directory tidak ditemukan"
+    exit 1
+fi
+
+# Move tomcat-11
+if [ -d "tomcat-11" ]; then
+    echo "➡️  Memindahkan tomcat-11"
+    mv tomcat-11 "$TARGET_DIR/"
+else
+    echo "ℹ️  tomcat-11 tidak ditemukan"
+fi
+
+# Move tomcat-9
+if [ -d "tomcat-9" ]; then
+    echo "➡️  Memindahkan tomcat-9"
+    mv tomcat-9 "$TARGET_DIR/"
+else
+    echo "ℹ️  tomcat-9 tidak ditemukan"
+fi
+
+echo
+echo "✅ SELESAI"
+echo "📦 Isi target:"
+ls -d "$TARGET_DIR"/tomcat-* 2>/dev/null || echo "Tidak ada tomcat di target"
