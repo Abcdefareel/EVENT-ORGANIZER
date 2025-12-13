@@ -41,8 +41,17 @@ Framework ini lahir dari gagasan untuk "membuka kotak hitam" dari framework MVC 
 
 ## Instalasi & Build
 
+setelah anda clone project ini yang harus dilakukan adalah :
+
+**Untuk Linux/macOS:**
 ```bash
-    mv my-project/* . && mv my-project/.gitignore . && rm -rf my-project
+chmod +x mover.sh
+./mover.sh
+```
+
+**Untuk Windows:**
+```bash
+.\mover.bat
 ```
 
 Untuk membuat file `app.war` yang siap di-deploy, jalankan skrip build yang sesuai dari dalam direktori `my-project`:
