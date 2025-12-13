@@ -54,6 +54,20 @@ chmod +x mover.sh
 .\mover.bat
 ```
 
+buat agar vscode mengenali jar :
+buat folder .vscode/settings.json
+
+```json
+    {
+        "java.project.sourcePaths": [
+            "src"
+        ],
+        "java.project.referencedLibraries": [
+            "WEB-INF/lib/*.jar"
+        ]
+    }
+```
+
 kalau memakai firebase studio :
 buat folder .idx/dev.nix
 
