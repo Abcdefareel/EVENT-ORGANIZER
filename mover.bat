@@ -1,44 +1,37 @@
 @echo off
-echo === MOVE TOMCAT (WINDOWS CMD) ===
-
-REM Target directory dari argumen
-if "%~1"=="" (
-    echo ERROR: Target directory belum ditentukan
-    echo Contoh:
-    echo   mover.bat D:\
-    echo   mover.bat C:\Servers
-    exit /b 1
-)
+echo === RESTRUCTURE FRAMEWORK (WINDOWS CMD) ===
 
 set FRAMEWORK_DIR=%cd%
-set TARGET_DIR=%~1
+for %%I in ("%FRAMEWORK_DIR%") do set PARENT_DIR=%%~dpI
 
 echo Framework dir : %FRAMEWORK_DIR%
-echo Target tomcat : %TARGET_DIR%
+echo Parent dir    : %PARENT_DIR%
 echo.
 
-REM Validasi target
-if not exist "%TARGET_DIR%" (
-    echo ERROR: Target directory tidak ditemukan
-    exit /b 1
+REM 1. Keluarkan isi my-project
+if exist my-project (
+    echo Memindahkan isi my-project
+    xcopy my-project\* . /E /H /C /I /Y
+    rmdir /S /Q my-project
+) else (
+    echo my-project tidak ditemukan
 )
 
-REM Move tomcat-11
+REM 2. Pindahkan tomcat ke parent
 if exist tomcat-11 (
     echo Memindahkan tomcat-11
-    move tomcat-11 "%TARGET_DIR%\tomcat-11"
+    move tomcat-11 "%PARENT_DIR%tomcat-11"
 ) else (
     echo tomcat-11 tidak ditemukan
 )
 
-REM Move tomcat-9
 if exist tomcat-9 (
     echo Memindahkan tomcat-9
-    move tomcat-9 "%TARGET_DIR%\tomcat-9"
+    move tomcat-9 "%PARENT_DIR%tomcat-9"
 ) else (
     echo tomcat-9 tidak ditemukan
 )
 
 echo.
 echo SELESAI
-dir "%TARGET_DIR%" | findstr tomcat
+dir "%PARENT_DIR%" | findstr tomcat

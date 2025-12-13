@@ -1195,3 +1195,55 @@
 13-Dec-2025 05:49:53.546 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
 13-Dec-2025 05:49:53.594 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
 13-Dec-2025 05:49:53.613 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]
+13-Dec-2025 07:00:36.253 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.15
+13-Dec-2025 07:00:36.280 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Dec 2 2025 16:32:48 UTC
+13-Dec-2025 07:00:36.286 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.15.0
+13-Dec-2025 07:00:36.287 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+13-Dec-2025 07:00:36.289 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            6.6.111+
+13-Dec-2025 07:00:36.291 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+13-Dec-2025 07:00:36.292 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /nix/store/nrda0ci3338llv9jd117w1c458dmd17z-zulu-ca-jdk-17.0.10
+13-Dec-2025 07:00:36.293 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.10+7-LTS
+13-Dec-2025 07:00:36.293 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Azul Systems, Inc.
+13-Dec-2025 07:00:36.293 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /home/user/tomcat-11
+13-Dec-2025 07:00:36.293 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /home/user/tomcat-11
+13-Dec-2025 07:00:36.334 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/home/user/tomcat-11/conf/logging.properties
+13-Dec-2025 07:00:36.335 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+13-Dec-2025 07:00:36.338 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+13-Dec-2025 07:00:36.339 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+13-Dec-2025 07:00:36.342 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+13-Dec-2025 07:00:36.343 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --enable-native-access=ALL-UNNAMED
+13-Dec-2025 07:00:36.346 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/home/user/tomcat-11
+13-Dec-2025 07:00:36.347 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/home/user/tomcat-11
+13-Dec-2025 07:00:36.349 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/home/user/tomcat-11/temp
+13-Dec-2025 07:00:36.355 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [/nix/store/aykqqwb1xmv2hfmswv7fgmlij28my0q0-cups-2.4.8-lib/lib:/nix/store/vppn7lhz5ljvydmbdppibfjg6xrfh0vx-cairo-1.18.0/lib:/nix/store/3c275grvmby79gqgnjych830sld6bziw-glib-2.80.2/lib:/nix/store/hdn2gb5xa3amcpn4g90hscplwbnk56bz-gtk+3-3.24.43/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib]
+13-Dec-2025 07:00:37.475 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+13-Dec-2025 07:00:37.566 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [2598] milliseconds
+13-Dec-2025 07:00:37.727 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+13-Dec-2025 07:00:37.727 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.15]
+13-Dec-2025 07:00:37.813 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/home/user/tomcat-11/webapps/app.war]
+13-Dec-2025 07:00:37.886 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [/home/user/tomcat-11/webapps/app] was found with a last modified time that did not match the associated WAR. It will be deleted.
+13-Dec-2025 07:00:40.840 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+13-Dec-2025 07:00:40.979 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/home/user/tomcat-11/webapps/app.war] has finished in [3,165] ms
+13-Dec-2025 07:00:40.989 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/home/user/tomcat-11/webapps/manager]
+13-Dec-2025 07:00:41.105 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/home/user/tomcat-11/webapps/manager] has finished in [116] ms
+13-Dec-2025 07:00:41.110 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/home/user/tomcat-11/webapps/ROOT]
+13-Dec-2025 07:00:41.230 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/home/user/tomcat-11/webapps/ROOT] has finished in [119] ms
+13-Dec-2025 07:00:41.232 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/home/user/tomcat-11/webapps/examples]
+13-Dec-2025 07:00:41.881 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/home/user/tomcat-11/webapps/examples] has finished in [649] ms
+13-Dec-2025 07:00:41.882 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/home/user/tomcat-11/webapps/host-manager]
+13-Dec-2025 07:00:42.007 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/home/user/tomcat-11/webapps/host-manager] has finished in [125] ms
+13-Dec-2025 07:00:42.012 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/home/user/tomcat-11/webapps/docs]
+13-Dec-2025 07:00:42.150 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/home/user/tomcat-11/webapps/docs] has finished in [138] ms
+13-Dec-2025 07:00:42.193 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+13-Dec-2025 07:00:42.268 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [4698] milliseconds
+13-Dec-2025 07:00:44.564 WARNING [main] org.apache.catalina.core.StandardServer.await Invalid shutdown command [GET / HTTP/1.1] received
+13-Dec-2025 07:00:44.579 WARNING [main] org.apache.catalina.core.StandardServer.await Invalid shutdown command [] received
+13-Dec-2025 07:01:17.093 INFO [Thread-1] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-8080"]
+13-Dec-2025 07:01:17.109 INFO [Thread-1] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+13-Dec-2025 07:01:17.187 INFO [Thread-1] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-8080"]
+13-Dec-2025 07:01:17.207 INFO [Thread-1] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-8080"]

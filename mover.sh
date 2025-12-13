@@ -2,53 +2,43 @@
 
 set -e
 
-echo "=== MOVE TOMCAT (LINUX / WSL) ==="
+echo "=== RESTRUCTURE FRAMEWORK (LINUX / WSL) ==="
 
-# Framework directory = folder saat ini
+# Folder saat ini = FRAMEWORK-JAVA
 FRAMEWORK_DIR="$(pwd)"
-
-# Target dari argumen user
-TARGET_DIR="$1"
-
-# Validasi argumen
-if [ -z "$TARGET_DIR" ]; then
-    echo "❌ Target directory belum ditentukan"
-    echo "📌 Contoh:"
-    echo "   ./mover.sh /opt"
-    echo "   ./mover.sh /home/user"
-    exit 1
-fi
-
-# Resolve path
-TARGET_DIR="$(realpath "$TARGET_DIR")"
+PARENT_DIR="$(dirname "$FRAMEWORK_DIR")"
 
 echo "Framework dir : $FRAMEWORK_DIR"
-echo "Target tomcat : $TARGET_DIR"
+echo "Parent dir    : $PARENT_DIR"
 echo
 
-# Validasi target
-if [ ! -d "$TARGET_DIR" ]; then
-    echo "❌ Target directory tidak ditemukan"
-    exit 1
+# 1. Keluarkan isi my-project
+if [ -d "my-project" ]; then
+    echo "➡️  Memindahkan isi my-project ke FRAMEWORK-JAVA"
+    shopt -s dotglob
+    mv my-project/* .
+    shopt -u dotglob
+    rmdir my-project
+else
+    echo "ℹ️  my-project tidak ditemukan"
 fi
 
-# Move tomcat-11
+# 2. Pindahkan tomcat ke parent directory
 if [ -d "tomcat-11" ]; then
-    echo "➡️  Memindahkan tomcat-11"
-    mv tomcat-11 "$TARGET_DIR/"
+    echo "➡️  Memindahkan tomcat-11 ke parent"
+    mv tomcat-11 "$PARENT_DIR/"
 else
     echo "ℹ️  tomcat-11 tidak ditemukan"
 fi
 
-# Move tomcat-9
 if [ -d "tomcat-9" ]; then
-    echo "➡️  Memindahkan tomcat-9"
-    mv tomcat-9 "$TARGET_DIR/"
+    echo "➡️  Memindahkan tomcat-9 ke parent"
+    mv tomcat-9 "$PARENT_DIR/"
 else
     echo "ℹ️  tomcat-9 tidak ditemukan"
 fi
 
 echo
 echo "✅ SELESAI"
-echo "📦 Isi target:"
-ls -d "$TARGET_DIR"/tomcat-* 2>/dev/null || echo "Tidak ada tomcat di target"
+echo "📦 Struktur parent:"
+ls -d "$PARENT_DIR"/tomcat-* 2>/dev/null || echo "Tidak ada tomcat di parent"
