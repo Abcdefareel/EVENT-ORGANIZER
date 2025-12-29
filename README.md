@@ -1,3 +1,4 @@
+
 # Javark: Dokumentasi Lengkap
 
 **Javark** adalah sebuah framework Model-View-Controller (MVC) sederhana yang dibangun dari dasar menggunakan Java murni dengan Servlet API. Proyek ini dibuat untuk tujuan edukasi, yaitu untuk memahami cara kerja fundamental dari sebuah framework web tanpa bergantung pada pustaka eksternal seperti Spring atau Jakarta EE.
