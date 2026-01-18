@@ -45,7 +45,7 @@
             </a>
             
             <div class="flex md:order-2 space-x-3">
-                <a href="${pageContext.request.contextPath}/login/process"
+                <a href="${pageContext.request.contextPath}/login"
                    class="text-white bg-indigo-600 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-200 active:scale-95 font-medium rounded-full text-sm px-6 py-2.5 transition-all">
                     Login
                 </a>
@@ -58,7 +58,7 @@
             <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
                 <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-transparent">
                     <li>
-                        <a href="${pageContext.request.contextPath}/" 
+                        <a href="${pageContext.request.contextPath}/beranda" 
                            class="nav-link block py-2 px-3 text-gray-600 hover:text-indigo-600 active:scale-95 transition-transform" 
                            id="nav-home">Beranda</a>
                     </li>
@@ -70,12 +70,7 @@
                     <li>
                         <a href="${pageContext.request.contextPath}/event/daftar" 
                            class="nav-link block py-2 px-3 text-gray-600 hover:text-indigo-600 active:scale-95 transition-transform" 
-                           id="nav-daftar">Daftarkan Event</a>
-                    </li>
-                    <li>
-                        <a href="${pageContext.request.contextPath}/event/riwayat-eo" 
-                           class="nav-link block py-2 px-3 text-gray-600 hover:text-indigo-600 active:scale-95 transition-transform" 
-                           id="nav-daftar">Daftar Mitra/Member</a>
+                           id="nav-order">Daftar Event</a>
                     </li>
                 </ul>
             </div>

@@ -2,7 +2,8 @@ package app.Controllers;
 
 import java.io.IOException;
 import app.App.Controller;
-import app.Models.LoginModel;
+import app.Models.UserModel;
+import app.Models.User;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -10,10 +11,10 @@ import jakarta.servlet.http.HttpSession;
 
 public class LoginController extends Controller {
 
-    private LoginModel loginModel;
+    private UserModel userModel;
 
     public LoginController() {
-        this.loginModel = new LoginModel();
+        this.userModel = new UserModel();
     }
 
     @Override
@@ -25,36 +26,42 @@ public class LoginController extends Controller {
     public void AuthenticateWEB(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String username = request.getParameter("username");
+        // 1. Ambil 'email' sesuai name di login.jsp
+        String email = request.getParameter("email");
         String password = request.getParameter("password");
 
         // Validasi input kosong
-        if (username == null || password == null || 
-            username.isEmpty() || password.isEmpty()) {
-
-            request.setAttribute("error", "Username dan password wajib diisi");
+        if (email == null || password == null
+                || email.isEmpty() || password.isEmpty()) {
+            request.setAttribute("error", "Email dan password wajib diisi");
             view("login", request, response);
             return;
         }
 
-        // LOGIN ADMIN
-        if (username.equals("admin@gmail.com") && password.equals("admin")) {
+        // Hapus spasi depan/belakang (trim) untuk mencegah error typo
+        email = email.trim();
 
+        // LOGIN MENGGUNAKAN DATABASE (UNTUK SEMUA USER & ADMIN)
+        User user = userModel.checkLogin(email, password);
+
+        if (user != null) {
             HttpSession session = request.getSession();
-            session.setAttribute("admin", username);
+            // 2. Simpan data user ke session
+            session.setAttribute("user", user);
+            session.setAttribute("userId", user.getId());
+            session.setAttribute("email", user.getEmail());
+            session.setAttribute("nama", user.getFirstName());
 
-            response.sendRedirect(request.getContextPath() + "/dashboard/admin");
-            return;
-        }
-
-        // LOGIN USER BIASA (DATABASE)
-        boolean success = loginModel.checkLogin(username, password);
-
-        if (success) {
-            HttpSession session = request.getSession();
-            session.setAttribute("username", username);
-
-            response.sendRedirect(request.getContextPath() + "/");
+            // Cek Role untuk Redirect (1 = Admin, 3 = User Biasa)
+            // Atau cek berdasarkan email khusus jika role belum di-setup di DB
+            // Gunakan variabel 'email' dari input form agar tetap jalan meskipun mapping database (user.getEmail()) bermasalah/null
+            if (user.getRoleId() == 1 || email.equals("admin@gmail.com")) {
+                session.setAttribute("role", "admin");
+                response.sendRedirect(request.getContextPath() + "/dashboard/admin");
+            } else {
+                session.setAttribute("role", "user");
+                response.sendRedirect(request.getContextPath() + "/beranda");
+            }
         } else {
             request.setAttribute("error", "Email atau kata sandi salah");
             view("login", request, response);

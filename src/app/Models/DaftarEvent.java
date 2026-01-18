@@ -4,9 +4,6 @@ import app.App.Database;
 import java.sql.ResultSet;
 
 public class DaftarEvent extends Database {
-    public DaftarEvent() {
-        super();
-    }
 
     public boolean create(String nama_eo, String nama_ceo, String wa_ceo, String harga_paket) {
         try {
@@ -24,24 +21,24 @@ public class DaftarEvent extends Database {
     }
 
     public ResultSet all() {
-        String sql = "SELECT * FROM daftar_eo ORDER BY nama_eo DESC";
         try {
+            String sql = "SELECT * FROM daftar_eo ORDER BY id_eo DESC";
             var stmt = prepare(sql);
             return stmt.executeQuery();
         } catch (Exception e) {
-            System.out.println("Terjadi kesalahan Ambil Data: " + e.getMessage());
+            System.out.println("Error ambil daftar EO: " + e.getMessage());
             return null;
         }
     }
 
-    public boolean delete(int id_eo) {
+    public boolean delete(int id) {
         try {
             String sql = "DELETE FROM daftar_eo WHERE id_eo = ?";
             var stmt = prepare(sql);
-            stmt.setInt(1, id_eo);
+            stmt.setInt(1, id);
             return stmt.executeUpdate() > 0;
         } catch (Exception e) {
-            System.out.println("Terjadi kesalahan Hapus: " + e.getMessage());
+            System.out.println("Error hapus EO: " + e.getMessage());
             return false;
         }
     }

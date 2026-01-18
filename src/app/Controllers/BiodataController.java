@@ -1,47 +1,33 @@
 package app.Controllers;
 
 import java.io.IOException;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+
+import app.App.Controller;
+import app.Models.User;
+import app.Models.UserModel;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import app.App.Controller;
-import app.Models.EventModel;
 
 public class BiodataController extends Controller {
-    private EventModel biodataEvent;
+
+    private UserModel userModel;
 
     public BiodataController() {
-        this.biodataEvent = new EventModel();
+        this.userModel = new UserModel();
     }
 
     @Override
-    public void IndexWEB(HttpServletRequest request, HttpServletResponse response) 
-    throws ServletException, IOException {
-        List<Map<String, Object>> listKlien = new ArrayList<>();
-        
-        try (ResultSet rs = this.biodataEvent.all()) {
-            if (rs != null) {
-                ResultSetMetaData metaData = rs.getMetaData();
-                int columnCount = metaData.getColumnCount();
-                while (rs.next()) {
-                    Map<String, Object> row = new HashMap<>();
-                    for (int i = 1; i <= columnCount; i++) {
-                        row.put(metaData.getColumnName(i), rs.getObject(i));
-                    }
-                    listKlien.add(row);
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void IndexWEB(HttpServletRequest request, HttpServletResponse response)
+        throws ServletException, IOException {
 
-        request.setAttribute("mitraList", listKlien);
+        List<User> users = userModel.getAll();
+
+  
+        System.out.println("DEBUG Biodata: Jumlah user ditemukan = " + (users != null ? users.size() : 0));
+
+        request.setAttribute("users", users);
         view("biodata-client", request, response);
     }
 }

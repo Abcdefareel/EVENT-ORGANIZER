@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 
 public class EventModel extends Database {
 
-    public EventModel(){
+    public EventModel() {
         super();
     }
 
@@ -16,13 +16,19 @@ public class EventModel extends Database {
             var stmt = prepare(sql);
             stmt.setString(1, eventName);
             stmt.setString(2, location);
-            stmt.setDate(3, Date.valueOf(eventDate));
+
+            if (eventDate == null || eventDate.trim().isEmpty()) {
+                stmt.setDate(3, null);
+            } else {
+                stmt.setDate(3, Date.valueOf(eventDate));
+            }
+
             stmt.setString(4, paket);
             stmt.setString(5, description);
             return stmt.executeUpdate() > 0;
         } catch (Exception e) {
-            System.out.println("terjadi kesalahan: " + e.getMessage());
-            return false;    
+            e.printStackTrace(); 
+            return false;
         }
     }
 

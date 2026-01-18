@@ -6,7 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class Database {
-    private final String url = "jdbc:mysql://localhost:3306/eo_premium";
+    private final String url = "jdbc:mysql://localhost:3306/event_organizer";
     private final String user = "root";
     private final String pass = "";
 
@@ -14,11 +14,9 @@ public class Database {
 
     public Database() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver"); // WAJIB
+            Class.forName("com.mysql.cj.jdbc.Driver"); 
             conn = DriverManager.getConnection(url, user, pass);
-            // System.out.println("Koneksi DB BERHASIL");
         } catch (Exception e) {
-            // System.out.println("Koneksi DB GAGAL");
             e.printStackTrace();
         }
     }

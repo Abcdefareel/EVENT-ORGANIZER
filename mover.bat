@@ -91,7 +91,7 @@ goto compile
 
 :compile
 echo %bINF% Membersihkan output...
-if exist "%OUTPUT_DIR%" del /q "%OUTPUT_DIR%\*.class" >nul 2>&1
+if exist "%OUTPUT_DIR%" rmdir /s /q "%OUTPUT_DIR%" >nul 2>&1
 if not exist "%OUTPUT_DIR%" mkdir "%OUTPUT_DIR%" >nul
 
 echo %bINF% Membaca library...
@@ -139,6 +139,10 @@ copy /Y "%WAR_NAME%" "%TOMCAT_WEBAPPS%\" >nul
 echo %bWRN% Restart Tomcat...
 call "%TOMCAT_STOP%" >nul 2>&1
 cmd /c timeout /t 5 /nobreak >nul
+
+echo %bINF% Membersihkan cache JSP (work)...
+if exist "%TOMCAT_HOME%\work" rmdir /s /q "%TOMCAT_HOME%\work" >nul 2>&1
+
 call "%TOMCAT_START%"
 
 echo.
